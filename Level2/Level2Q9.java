@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class Level2Q9 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        double[][] marks = new double[n][3]; // 0=Physics, 1=Chemistry, 2=Maths
+        double[] percentage = new double[n];
+        String[] grades = new String[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter marks (0-100) for Physics, Chemistry, Maths of student " + (i + 1) + ":");
+            double p = sc.nextDouble();
+            double c = sc.nextDouble();
+            double m = sc.nextDouble();
+
+            if (p < 0 || c < 0 || m < 0) {
+                System.out.println("Marks cannot be negative. Re-enter student " + (i + 1));
+                i--;
+                continue;
+            }
+            marks[i][0] = p;
+            marks[i][1] = c;
+            marks[i][2] = m;
+        }
+
+        for (int i = 0; i < n; i++) {
+            percentage[i] = (marks[i][0] + marks[i][1] + marks[i][2]) / 3.0;
+            if (percentage[i] >= 90) grades[i] = "A";
+            else if (percentage[i] >= 75) grades[i] = "B";
+            else if (percentage[i] >= 50) grades[i] = "C";
+            else grades[i] = "F";
+        }
+
+        System.out.println("Physics\tChemistry\tMaths\tPercentage\tGrade");
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%.2f\t%.2f\t\t%.2f\t%.2f\t\t%s\n",
+                    marks[i][0], marks[i][1], marks[i][2], percentage[i], grades[i]);
+        }
+    }
+}
